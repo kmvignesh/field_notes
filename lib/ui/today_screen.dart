@@ -62,7 +62,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen>
             Icon(Icons.route_rounded),
             SizedBox(width: 10),
             Text(
-              'FIELDNOTES',
+              'FIELD NOTE',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,

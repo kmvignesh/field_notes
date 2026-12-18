@@ -1,4 +1,4 @@
-# Working on Fieldnotes
+# Working on Field Note
 
 Read [README.md](README.md) for setup, supported versions, scope, and the app flow. Then read the relevant [feature guide](docs/features/README.md) before changing code. The feature guides describe current behavior and the source files that own it.
 

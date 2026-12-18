@@ -6,18 +6,18 @@
     "configurations": [
         
         {
-            "name": "store_visit",
+            "name": "field_notes",
             "request": "launch",
             "type": "dart"
         },
         {
-            "name": "store_visit (profile mode)",
+            "name": "field_notes (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "store_visit (release mode)",
+            "name": "field_notes (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"

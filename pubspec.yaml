@@ -1,4 +1,4 @@
-name: store_visit
+name: field_note
 description: An offline shop visit log for field agents.
 publish_to: none
 version: 1.0.0+1

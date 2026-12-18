@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:store_visit/data/visit.dart';
-import 'package:store_visit/data/visit_repository.dart';
-import 'package:store_visit/sync/sync_service.dart';
+import 'package:field_note/data/visit.dart';
+import 'package:field_note/data/visit_repository.dart';
+import 'package:field_note/sync/sync_service.dart';
 
 class TestEndpoint implements VisitEndpoint {
   bool fails = true;

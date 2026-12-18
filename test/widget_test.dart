@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:store_visit/app_controller.dart';
-import 'package:store_visit/main.dart';
-import 'package:store_visit/data/photo_store.dart';
+import 'package:field_note/app_controller.dart';
+import 'package:field_note/main.dart';
+import 'package:field_note/data/photo_store.dart';
 
 import 'dart:io';
 

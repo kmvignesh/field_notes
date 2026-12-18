@@ -60,7 +60,7 @@ class VisitApp extends StatelessWidget {
   final String? recoveryError;
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Fieldnotes',
+    title: 'Field Note',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       useMaterial3: true,

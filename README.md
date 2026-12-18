@@ -1,4 +1,4 @@
-# Fieldnotes — offline shop visits
+# Field Note — offline shop visits
 
 A small Flutter app for field agents. Log a shop visit with an outcome, a note, and a shop-front photo. Visits are committed to ObjectBox on the phone before the app confirms a save. Upload failures never remove the local visit or photo.
 
@@ -12,6 +12,10 @@ Start with the [feature guide index](docs/features/README.md) for ownership, dep
 - [Shop-front photos](docs/features/photos.md)
 - [Sync and retry](docs/features/sync-and-retry.md)
 - [Android release APKs and GitHub distribution](docs/features/android-releases.md)
+
+## Releases
+
+See the [v1.0.0 release README](docs/releases/v1.0.0/README.md) for download links, installation, features, limitations, and the APK checksum.
 
 ## Demo
 
@@ -84,7 +88,7 @@ With the private release signing files present, build with:
 flutter build apk --release
 ```
 
-Output: `build/app/outputs/flutter-apk/app-release.apk`. A clean checkout needs the one-time [release signing setup](docs/features/android-releases.md#signing-setup); debug runs do not need release keys. AGP is patched to **9.3.2** to fix the JDK 17 lint crash without disabling checks.
+The installed launcher name is **Field Note**, and the Android application ID is **`com.example.field_notes`**. This is a separate installation from the earlier prototype; its local data is not imported. Output: `build/app/outputs/flutter-apk/app-release.apk`. A clean checkout needs the one-time [release signing setup](docs/features/android-releases.md#signing-setup); debug runs do not need release keys. AGP is patched to **9.3.2** to fix the JDK 17 lint crash without disabling checks.
 
 See [release APKs and GitHub distribution](docs/features/android-releases.md) for signing backup, verification, and upload steps. After publishing `fieldnotes.apk` to a public GitHub release marked latest, the shareable URL will be:
 

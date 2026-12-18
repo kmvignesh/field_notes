@@ -17,7 +17,7 @@ if (!signingPropertiesFile.exists() &&
 }
 
 android {
-    namespace = "com.example.store_visit"
+    namespace = "com.example.field_notes"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -27,8 +27,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.store_visit"
+        // Android installation identity for Field Note.
+        applicationId = "com.example.field_notes"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24

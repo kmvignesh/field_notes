@@ -1,4 +1,4 @@
-package com.example.store_visit
+package com.example.field_notes
 
 import io.flutter.embedding.android.FlutterActivity
 

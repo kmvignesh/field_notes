@@ -10,11 +10,11 @@ import 'package:image_picker/image_picker.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:store_visit/app_controller.dart';
-import 'package:store_visit/data/photo_store.dart';
-import 'package:store_visit/data/visit_repository.dart';
-import 'package:store_visit/main.dart';
-import 'package:store_visit/sync/sync_service.dart';
+import 'package:field_note/app_controller.dart';
+import 'package:field_note/data/photo_store.dart';
+import 'package:field_note/data/visit_repository.dart';
+import 'package:field_note/main.dart';
+import 'package:field_note/sync/sync_service.dart';
 
 class FixturePicker extends ImagePicker {
   FixturePicker(this.path);

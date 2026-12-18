@@ -42,7 +42,7 @@ keyAlias=fieldnotes
 storeFile=fieldnotes-release.jks
 ```
 
-The storeFile value is relative to `android/app/`. Do not replace an existing signing identity when making an update. If an earlier copy was debug-signed, Android requires uninstalling it before installing this separately signed release; uninstalling removes that copy's local visits/photos. Do not uninstall a device with data you need to retain.
+The storeFile value is relative to `android/app/`. Do not replace an existing signing identity when making an update. An existing copy with the same application ID but a different signing certificate cannot be updated in place. Uninstalling removes that copy's local visits/photos; retain any needed data first. The earlier prototype has a different ID and can remain installed alongside the new app.
 
 ## Build and verify
 
@@ -73,3 +73,9 @@ The prepared files are under the Git-ignored `dist/` directory. Upload only the 
 4. A version-specific URL is `https://github.com/kmvignesh/field_notes/releases/download/v1.0.0/fieldnotes.apk` after publishing that tag and asset.
 
 Keep the stable filename across releases to retain the latest-download URL. GitHub hosts the APK download; recipients install it on Android and may need to allow installation from their browser/file manager. This is an APK download, not a browser-hosted Flutter app.
+
+## App identity and branding
+
+The installed app name is **Field Note**. Android reads it from `android/app/src/main/AndroidManifest.xml`; iOS reads `CFBundleDisplayName` / `CFBundleName` from `ios/Runner/Info.plist`. Flutter's app title and home header use the same brand, and the Dart package is `field_note`.
+
+The Android application ID and namespace are **`com.example.field_notes`**, and MainActivity's Kotlin package matches. This replaces the earlier prototype’s application ID; Android treats the new ID as a separate app, so it does not update or import data from that old installation. Keep any needed old data before removing the prototype. Future Android updates must retain `com.example.field_notes` and the same release signing key. The iOS bundle ID is unchanged; this application ID change applies to Android. The stable `fieldnotes.apk` asset name and repository URLs remain valid for previously shared download links.
