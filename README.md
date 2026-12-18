@@ -2,6 +2,16 @@
 
 A small Flutter app for field agents. Log a shop visit with an outcome, a note, and a shop-front photo. Visits are committed to ObjectBox on the phone before the app confirms a save. Upload failures never remove the local visit or photo.
 
+## Feature documentation for contributors and agents
+
+Start with the [feature guide index](docs/features/README.md) for ownership, dependencies, and the change workflow. Each guide explains current behavior, source files, failure cases, extension points, and validation:
+
+- [Logging a visit](docs/features/logging-visits.md)
+- [Today's visits](docs/features/todays-visits.md)
+- [Offline storage with ObjectBox](docs/features/offline-storage.md)
+- [Shop-front photos](docs/features/photos.md)
+- [Sync and retry](docs/features/sync-and-retry.md)
+
 ## Demo
 
 [Watch the app walkthrough](docs/demo.mp4).
@@ -28,17 +38,33 @@ Use the tested Flutter/Xcode versions for the most repeatable setup. Older Xcode
 
 Install [Flutter](https://docs.flutter.dev/install) and the Android or iOS toolchain. The first build needs internet access to download SDK artifacts and dependencies. The running app needs no server, account, API key, or network access.
 
-From the repository root:
+### One-command start
+
+With Flutter **3.50.3** installed and an Android emulator, iOS simulator, or phone ready, run this from the repository root:
 
 ```sh
-flutter --version
-flutter doctor -v
-flutter pub get
-flutter devices
-flutter run -d <device-id>
+flutter run
 ```
 
-If you use [FVM](https://fvm.app/), `fvm install` reads `.fvmrc`; use `fvm flutter` in place of `flutter` in the commands above. Confirm that `flutter --version` reports 3.50.3 when using a global SDK.
+This automatically installs the project dependencies, builds the app, and launches it. If several supported devices are available, select one when prompted. No separate `flutter pub get`, code generation, or ObjectBox host-library installation is needed to run the app. Complete the platform setup below once before the first run.
+
+### Using an older Flutter version?
+
+For the exact tested version, install [FVM](https://fvm.app/documentation/getting-started/installation) once, then run:
+
+```sh
+fvm use 3.50.3
+```
+
+This downloads Flutter 3.50.3 if needed and selects it for this project. Then use **`fvm flutter run`** as the single launch command. The checked-in `.fvmrc` already pins this version. See the [FVM command reference](https://fvm.app/documentation/guides/basic-commands).
+
+If you prefer to update your global Flutter installation, run:
+
+```sh
+flutter upgrade
+```
+
+This updates to the latest Flutter release on your current channel, which may be newer than the tested version. Use the FVM option above for a repeatable interview review. See [Flutter upgrade instructions](https://docs.flutter.dev/install/upgrade).
 
 ### Android
 
@@ -70,10 +96,36 @@ The demo service is an **in-process local stub**. It does not contact a remote s
 
 ## How it works
 
-```text
-Two screens → Riverpod controller → ObjectBox repository + permanent photo files
-                              └──→ single sync worker → local endpoint stub
+### App flow diagram
+
+```mermaid
+flowchart TD
+    Launch["Launch or reopen app"] --> Load["Open ObjectBox and load saved visits"]
+    Load --> Today["Show today's visits and sync status"]
+    Today --> Form["Log a visit: shop, outcome, note, photo"]
+    Form --> Valid{"Required fields valid?"}
+    Valid -->|No| Form
+    Valid -->|Yes| Save["Flush permanent photo, then commit visit to ObjectBox"]
+    Save --> Saved{"Local save successful?"}
+    Saved -->|No| Error["Keep form open and show storage error"]
+    Error --> Form
+    Saved -->|Yes| Pending["Confirm saved on phone; show Pending"]
+    Pending --> Worker["Single sync worker checks pending visits due for retry"]
+    Load --> Worker
+    Trigger["Foreground timer, resume, or manual retry"] --> Worker
+    Worker --> Upload["Upload to local stub using stable visit UUID"]
+    Upload --> Result{"Upload accepted?"}
+    Result -->|Yes| Synced["Commit Synced status in ObjectBox"]
+    Result -->|No| Retry["Persist attempt count and next retry time in ObjectBox"]
+    Synced --> Today
+    Retry --> Today
+    Retry --> Wait["Wait for retry time while app is open"]
+    Wait --> Worker
 ```
+
+A visit is acknowledged only after the local save succeeds. Pending work survives restarts; a later retry reuses the same visit UUID. Manual retry bypasses the stored delay. Photos remain in permanent phone storage, with their relative paths stored in ObjectBox.
+
+### Code structure
 
 - `lib/data/visit.dart`: immutable visit values, independent of the storage engine.
 - `lib/data/visit_record.dart`: ObjectBox entity with its local numeric ID and a unique visit UUID.
