@@ -11,6 +11,7 @@ Start with the [feature guide index](docs/features/README.md) for ownership, dep
 - [Offline storage with ObjectBox](docs/features/offline-storage.md)
 - [Shop-front photos](docs/features/photos.md)
 - [Sync and retry](docs/features/sync-and-retry.md)
+- [Android release APKs and GitHub distribution](docs/features/android-releases.md)
 
 ## Demo
 
@@ -28,7 +29,7 @@ The walkthrough uses the integration test's illustrated shop-front fixture. It s
 | Dart | **3.14.3**, bundled with the pinned Flutter SDK; `<4.0.0` |
 | Android phone/emulator | **Android 7.0 / API 24+** |
 | Android build tools | JDK **17**, Android SDK platform **36**, NDK **28.2.13676358** |
-| Gradle / Android Gradle Plugin | **9.5.0 / 9.3.1**, selected by the checked-in wrapper and settings |
+| Gradle / Android Gradle Plugin | **9.5.0 / 9.3.2**, selected by the checked-in wrapper and settings |
 | iPhone / iOS simulator | **iOS 15.0+** |
 | iOS build host | macOS with Xcode; tested with **Xcode 27.2** and its iOS 27.2 simulator runtime |
 
@@ -73,7 +74,25 @@ This updates to the latest Flutter release on your current channel, which may be
 3. Run `flutter doctor --android-licenses`, then resolve Android warnings in `flutter doctor -v`.
 4. Start an AVD in Android Studio, or attach a phone with USB debugging enabled. Run `flutter run -d <android-device-id>`.
 
-Build a review APK with `flutter build apk --debug`; output: `build/app/outputs/flutter-apk/app-debug.apk`. Release signing has intentionally not been configured for this interview project.
+Build a review APK with `flutter build apk --debug`; output: `build/app/outputs/flutter-apk/app-debug.apk`. Release builds use a dedicated private signing key; see the release setup below.
+
+### Release APK for sharing
+
+With the private release signing files present, build with:
+
+```sh
+flutter build apk --release
+```
+
+Output: `build/app/outputs/flutter-apk/app-release.apk`. A clean checkout needs the one-time [release signing setup](docs/features/android-releases.md#signing-setup); debug runs do not need release keys. AGP is patched to **9.3.2** to fix the JDK 17 lint crash without disabling checks.
+
+See [release APKs and GitHub distribution](docs/features/android-releases.md) for signing backup, verification, and upload steps. After publishing `fieldnotes.apk` to a public GitHub release marked latest, the shareable URL will be:
+
+```text
+https://github.com/kmvignesh/field_notes/releases/latest/download/fieldnotes.apk
+```
+
+The link becomes live only after the release and asset are published.
 
 ### iOS
 
@@ -188,6 +207,7 @@ The integration test uses native ObjectBox and filesystem storage on a device/si
 | Android integration flow | Passed on Android 13 / API 33 emulator |
 | iOS integration flow | Passed on iPhone 18 Pro, iOS 27.2 simulator |
 | Normal Android debug APK (arm64) | Built successfully |
+| Signed universal Android release APK | Built with AGP 9.3.2 / JDK 17; signature and alignment verified; installed and launched on Android 13 emulator |
 | Normal iOS simulator debug app | Built successfully |
 
 The walkthrough was recorded again using the ObjectBox build. The integration tests reopen the actual ObjectBox store and verify that visit fields, retry metadata, and the photo path survive.

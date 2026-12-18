@@ -9,6 +9,7 @@ These guides describe the implemented app and the rules to preserve when changin
 | Offline storage | [ObjectBox persistence](offline-storage.md) | Durable visit records, schema, and repository |
 | Shop-front photos | [Photo handling](photos.md) | Picker, permanent files, and Android recovery |
 | Upload and retry | [Sync and retry](sync-and-retry.md) | Queue processing, backoff, lifecycle, and stub endpoint |
+| Android distribution | [Release APKs](android-releases.md) | Release build, signing, verification, and GitHub handoff |
 
 ## Ownership and dependencies
 
